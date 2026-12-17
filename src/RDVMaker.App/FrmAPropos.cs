@@ -12,7 +12,7 @@ public sealed class FrmAPropos : FormeApplication
 
         AutoScaleMode = AutoScaleMode.None;
         BackColor = Theme.FondSection;
-        ClientSize = new Size(470, 250);
+        ClientSize = new Size(470, 270);
         Font = Theme.PoliceBase;
         ForeColor = Theme.Texte;
         FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -27,11 +27,12 @@ public sealed class FrmAPropos : FormeApplication
             ColumnCount = 1,
             Dock = DockStyle.Fill,
             Padding = new Padding(20, 18, 20, 12),
-            RowCount = 8,
+            RowCount = 9,
         };
 
         disposition.Controls.Add(Titre($"RDVMaker {version}"));
         disposition.Controls.Add(Texte("Générateur d'invitations Outlook d'intervention"));
+        disposition.Controls.Add(Texte("Créé par Quentin Marical"));
         disposition.Controls.Add(Espace());
         disposition.Controls.Add(Titre("Logiciels libres utilisés"));
         disposition.Controls.Add(Lien("ZXing.Net — codes-barres (Michael Jahn) — Apache 2.0", "https://github.com/micjahn/ZXing.Net/"));
