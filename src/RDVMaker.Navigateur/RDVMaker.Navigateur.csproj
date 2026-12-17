@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>RDVMaker.Navigateur</RootNamespace>
+    <AssemblyName>RDVMaker.Navigateur</AssemblyName>
+    <NeutralLanguage>fr-FR</NeutralLanguage>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RDVMaker.Core\RDVMaker.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      Navigateur integre de la fenetre d'import ServiceNow. Seule dependance externe du projet,
+      et elle est assumee : lire le ticket dans la page que le coordinateur a deja sous les yeux
+      evite de lui faire ressaisir vingt champs, et aucune API ServiceNow ne nous est ouverte.
+
+      Le paquet embarque une DLL native, extraite au lancement grace a
+      IncludeNativeLibrariesForSelfExtract : la publication reste un fichier unique. Le runtime
+      WebView2, lui, est fourni avec Windows 11 et par Edge ; son absence est detectee et
+      expliquee au lieu de faire echouer l'application.
+    -->
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4191.47" />
+  </ItemGroup>
+
+  <!-- Voir RDVMaker.App.csproj : l'habillage WPF du paquet provoque MSB3277. -->
+  <Target Name="RetirerHabillageWpfWebView2" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(FileName)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+
+</Project>

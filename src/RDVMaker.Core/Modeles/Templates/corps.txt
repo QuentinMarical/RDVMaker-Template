@@ -1,0 +1,57 @@
+Bonjour,
+
+Voici les informations concernant l'intervention N° : {{Ticket}}
+
+■ INTERVENTION
+Niveau de traitement : {{TypeComplet}}
+Date et heure        : {{DateDebut:dddd d MMMM yyyy}}, de {{HeureDebut}} à {{HeureFin}}
+Info supplémentaire  : {{InfoSupplementaire}}
+
+{{#Lieu}}
+■ LIEU
+Site                 : {{Site}}
+Adresse              : {{Adresse}}
+Localisation         : {{LocalisationPrecise}}
+{{/Lieu}}
+
+{{#Utilisateur}}
+■ UTILISATEUR
+Nom                  : {{Utilisateur}}
+Statut               : {{Statut}}
+Service              : {{Service}}
+Téléphone            : {{UtilisateurTelephones}}
+{{/Utilisateur}}
+
+{{#Contact}}
+■ CONTACT SUR SITE
+Nom                  : {{Contact}}
+Service              : {{ServiceContact}}
+Téléphone            : {{ContactTelephones}}
+{{/Contact}}
+
+{{#Materiel}}
+■ MATÉRIEL
+Matériel à retirer   : {{MaterielARetirer}}
+Matériel à installer : {{MaterielAInstaller}}
+{{/Materiel}}
+
+{{#Mission}}
+■ DESCRIPTION DE LA MISSION
+{{DescriptionMission}}
+{{/Mission}}
+
+{{#Commentaires}}
+■ COMMENTAIRES DE LA FICHE
+{{Commentaires}}
+{{/Commentaires}}
+
+Cordialement,
+
+{{#Signature}}
+{{CoordinateurNom}}
+Téléphone : {{CoordinateurTelephone}}
+SVI : {{CoordinateurSvi}}
+Courriel : {{CoordinateurEmail}}
+
+{{CoordinateurSiteWeb}}
+{{/Signature}}

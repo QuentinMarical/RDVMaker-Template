@@ -1,0 +1,27 @@
+bin/
+obj/
+publish/
+.vs/
+*.user
+*.suo
+
+# Données écrites par l'application quand on l'exécute depuis le dépôt : elles portent des
+# noms, des téléphones et des adresses réels et ne doivent jamais être versionnées.
+journal.json
+settings.json
+sites.json
+brouillon.rdvi
+*.rdvi
+RDVMaker/
+
+# Captures brutes de fiches ServiceNow : elles portent des noms, des matricules et des courriels.
+capture*.txt
+capture*.html
+
+# Clés et certificats.
+*.pfx
+*.p12
+*.snk
+*.key
+*.cer
+*.keystore

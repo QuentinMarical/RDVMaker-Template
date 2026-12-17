@@ -1,0 +1,120 @@
+<style>
+  @page { size: A4; margin: 14mm; }
+  body { font-family: Segoe UI, Calibri, Arial, sans-serif; font-size: 11pt; color: #1f1f1f;
+         background: #ffffff; margin: 0; }
+  .entete { border-bottom: 3px solid #156082; padding-bottom: 8px; margin-bottom: 14px; }
+  .titre { font-size: 15pt; font-weight: 600; color: #156082; }
+  .ticket { font-size: 20pt; font-weight: 700; letter-spacing: 0.5px; }
+  .rdv { font-size: 13pt; font-weight: 600; margin-top: 4px; }
+  h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.6px;
+       margin: 14px 0 5px 0; padding-bottom: 2px; border-bottom: 2px solid #4A5568; color: #4A5568; }
+  h2.lieu { border-color: #156082; color: #156082; }
+  h2.personnes { border-color: #4EA72E; color: #4EA72E; }
+  .ligne { margin: 2px 0; }
+  .cle { display: inline-block; min-width: 165px; font-weight: 600; }
+  .statut { color: #FF0000; font-weight: 600; }
+  .pied { margin-top: 18px; padding-top: 6px; border-top: 1px solid #A02B93;
+          font-size: 9pt; color: #A02B93; }
+
+  /* Le coupon du bas de page porte les codes-barres que la douchette du technicien lit à la place de la saisie à la main. */
+  .page { min-height: 262mm; display: flex; flex-direction: column; padding-right: 6mm; }
+  .page .corps { flex: 1 1 auto; }
+  .coupon { margin-top: 8mm; padding-top: 3mm; border-top: 2px dashed #555; break-inside: avoid; }
+  .coupon .decoupe { font-size: 8.5pt; color: #555; margin-bottom: 3mm; }
+  .coupon .rappel { font-size: 11pt; margin-bottom: 3mm; }
+  .coupon .rappel span { margin-right: 8mm; }
+  .coupon .cases { display: flex; flex-wrap: wrap; gap: 4mm; padding-right: 2mm; }
+  .coupon .case { border: 1px solid #9aa3ad; padding: 2mm 3mm 3mm 3mm; flex: 0 0 auto; }
+  .coupon .case .lib { font-size: 8.5pt; color: #444; margin-bottom: 3mm; }
+  svg.cb { display: block; }
+  /* À l'écran, le zoom donne 4 pixels pleins à chaque module : une barre de 0,30 mm ne ferait qu'un pixel, que la douchette ne lit pas. */
+  @media screen { svg.cb { zoom: 3.5278; shape-rendering: crispEdges; } }
+  @media print { .norme { display: none; } }
+</style>
+
+<div class="page">
+<div class="corps">
+<div class="entete">
+  <div class="titre">Fiche d'intervention</div>
+  <div class="ticket">{{Ticket}}</div>
+  <div class="rdv">{{DateDebut:dddd d MMMM yyyy}} — {{HeureDebut}} à {{HeureFin}}</div>
+</div>
+
+<div class="ligne"><span class="cle">Niveau de traitement</span>{{TypeComplet}}</div>
+<div class="ligne"><span class="cle">Info supplémentaire</span>{{InfoSupplementaire}}</div>
+
+{{#Lieu}}
+<h2 class="lieu">Lieu</h2>
+<div class="ligne"><span class="cle">Site</span>{{Site}}</div>
+<div class="ligne"><span class="cle">Adresse</span>{{Adresse}}</div>
+<div class="ligne"><span class="cle">Localisation</span>{{LocalisationPrecise}}</div>
+{{/Lieu}}
+
+{{#Utilisateur}}
+<h2 class="personnes">Utilisateur</h2>
+<div class="ligne"><span class="cle">Nom</span>{{Utilisateur}}</div>
+<div class="ligne"><span class="cle">Statut</span><span class="statut">{{Statut}}</span></div>
+<div class="ligne"><span class="cle">Service</span>{{Service}}</div>
+<div class="ligne"><span class="cle">Téléphone</span>{{UtilisateurTelephones}}</div>
+{{/Utilisateur}}
+
+{{#Contact}}
+<h2 class="personnes">Contact sur site</h2>
+<div class="ligne"><span class="cle">Nom</span>{{Contact}}</div>
+<div class="ligne"><span class="cle">Service</span>{{ServiceContact}}</div>
+<div class="ligne"><span class="cle">Téléphone</span>{{ContactTelephones}}</div>
+{{/Contact}}
+
+{{#Materiel}}
+<h2>Matériel</h2>
+<div class="ligne"><span class="cle">À retirer</span>{{MaterielARetirer}}</div>
+<div class="ligne"><span class="cle">À installer</span>{{MaterielAInstaller}}</div>
+{{/Materiel}}
+
+
+{{#Mission}}
+<h2>Description de la mission</h2>
+<div>{{DescriptionMission}}</div>
+{{/Mission}}
+
+{{#Commentaires}}
+<h2>Commentaires de la fiche</h2>
+<div>{{Commentaires}}</div>
+{{/Commentaires}}
+
+{{#Signature}}
+<div class="pied">
+  Coordinateur : {{CoordinateurNom}} — {{CoordinateurContact}}<br />
+  {{CoordinateurEmail}}
+</div>
+{{/Signature}}
+</div>
+
+{{#Coupon}}
+<div class="coupon">
+  <div class="decoupe">✂ À détacher — à conserver pour renseigner l'intervention dans ServiceNow</div>
+  <div class="rappel">
+{{#RappelBeneficiaire}}
+    <span><b>Bénéficiaire</b> {{BeneficiaireNom}}</span>
+{{/RappelBeneficiaire}}
+{{#RappelTicket}}
+    <span><b>Ticket</b> {{Ticket}}</span>
+{{/RappelTicket}}
+  </div>
+  <div class="cases">
+{{#CaseTicket}}
+    <div class="case"><div class="lib">Ticket</div>{{CodeBarresTicket}}</div>
+{{/CaseTicket}}
+{{#CaseUtilisateur}}
+    <div class="case"><div class="lib">Bénéficiaire (matricule)</div>{{CodeBarresUtilisateur}}</div>
+{{/CaseUtilisateur}}
+{{#CaseARetirer}}
+    <div class="case"><div class="lib">Matériel à retirer</div>{{CodeBarresMaterielARetirer}}</div>
+{{/CaseARetirer}}
+{{#CaseAInstaller}}
+    <div class="case"><div class="lib">Matériel à installer</div>{{CodeBarresMaterielAInstaller}}</div>
+{{/CaseAInstaller}}
+  </div>
+</div>
+{{/Coupon}}
+</div>

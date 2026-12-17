@@ -1,0 +1,49 @@
+<div style="font-family:Segoe UI,Calibri,Arial,sans-serif;font-size:11pt;color:#1f1f1f;">
+<p>Bonjour,</p>
+<p>Voici les informations concernant l'intervention N° : <b>{{Ticket}}</b></p>
+<h3 style="margin:16px 0 4px 0;padding-bottom:2px;border-bottom:2px solid #4A5568;font-size:11pt;color:#4A5568;">INTERVENTION</h3>
+<div><b>Niveau de traitement :</b> {{TypeComplet}}</div>
+<div><b>Date et heure :</b> {{DateDebut:dddd d MMMM yyyy}}, de {{HeureDebut}} à {{HeureFin}}</div>
+<div><b>Info supplémentaire :</b> {{InfoSupplementaire}}</div>
+{{#Lieu}}
+<h3 style="margin:16px 0 4px 0;padding-bottom:2px;border-bottom:2px solid #156082;font-size:11pt;color:#156082;">LIEU</h3>
+<div><b>Site :</b> {{Site}}</div>
+<div><b>Adresse :</b> {{Adresse}}</div>
+<div><b>Localisation :</b> {{LocalisationPrecise}}</div>
+{{/Lieu}}
+{{#Utilisateur}}
+<h3 style="margin:16px 0 4px 0;padding-bottom:2px;border-bottom:2px solid #4EA72E;font-size:11pt;color:#4EA72E;">UTILISATEUR</h3>
+<div><b>Nom :</b> {{Utilisateur}}</div>
+<div><b>Statut :</b> <span style="color:#FF0000;">{{Statut}}</span></div>
+<div><b>Service :</b> {{Service}}</div>
+<div><b>Téléphone :</b> {{UtilisateurTelephones}}</div>
+{{/Utilisateur}}
+{{#Contact}}
+<h3 style="margin:16px 0 4px 0;padding-bottom:2px;border-bottom:2px solid #4EA72E;font-size:11pt;color:#4EA72E;">CONTACT SUR SITE</h3>
+<div><b>Nom :</b> {{Contact}}</div>
+<div><b>Service :</b> {{ServiceContact}}</div>
+<div><b>Téléphone :</b> {{ContactTelephones}}</div>
+{{/Contact}}
+{{#Materiel}}
+<h3 style="margin:16px 0 4px 0;padding-bottom:2px;border-bottom:2px solid #4A5568;font-size:11pt;color:#4A5568;">MATÉRIEL</h3>
+<div><b>Matériel à retirer :</b> {{MaterielARetirer}}</div>
+<div><b>Matériel à installer :</b> {{MaterielAInstaller}}</div>
+{{/Materiel}}
+{{#Mission}}
+<h3 style="margin:16px 0 4px 0;padding-bottom:2px;border-bottom:2px solid #4A5568;font-size:11pt;color:#4A5568;">DESCRIPTION DE LA MISSION</h3>
+<div>{{DescriptionMission}}</div>
+{{/Mission}}
+{{#Commentaires}}
+<h3 style="margin:16px 0 4px 0;padding-bottom:2px;border-bottom:2px solid #4A5568;font-size:11pt;color:#4A5568;">COMMENTAIRES DE LA FICHE</h3>
+<div>{{Commentaires}}</div>
+{{/Commentaires}}
+<p style="margin-top:16px;">Cordialement,</p>
+{{#Signature}}
+<div style="color:#A02B93;"><b>{{CoordinateurNom}}</b></div>
+<div>Téléphone : {{CoordinateurTelephone}}</div>
+<div>SVI : {{CoordinateurSvi}}</div>
+<div>Courriel : {{CoordinateurEmailLien}}</div>
+<div style="margin-top:12px;">{{CoordinateurSiteWebLien}}</div>
+<div style="margin-top:12px;">{{ImageSignature}}</div>
+{{/Signature}}
+</div>

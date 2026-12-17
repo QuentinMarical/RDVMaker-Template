@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>RDVMaker.App</RootNamespace>
+    <AssemblyName>RDVMaker</AssemblyName>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <NeutralLanguage>fr-FR</NeutralLanguage>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <VersionPrefix>1.0.0</VersionPrefix>
+    <Product>RDVMaker</Product>
+    <AssemblyTitle>RDVMaker</AssemblyTitle>
+    <ApplicationIcon>Ressources\rdvmaker.ico</ApplicationIcon>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <SatelliteResourceLanguages>fr</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <PublishTrimmed>false</PublishTrimmed>
+    <AllowedReferenceRelatedFileExtensions>none</AllowedReferenceRelatedFileExtensions>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RDVMaker.Core\RDVMaker.Core.csproj" />
+    <ProjectReference Include="..\RDVMaker.Navigateur\RDVMaker.Navigateur.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="RDVMaker.Navigateur" />
+    <Using Include="RDVMaker.Navigateur.Controles" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Ressources\fiche-rdvi.ico" LogicalName="RDVMaker.Ressources.fiche-rdvi.ico" />
+    <EmbeddedResource Include="..\..\docs\LICENCES-TIERCES.txt" LogicalName="RDVMaker.Ressources.licences-tierces.txt" />
+  </ItemGroup>
+
+  <Target Name="RetirerHabillageWpfWebView2" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(FileName)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+
+</Project>

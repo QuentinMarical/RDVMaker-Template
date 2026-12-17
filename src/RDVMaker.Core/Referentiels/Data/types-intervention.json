@@ -1,0 +1,17 @@
+{
+  // Les niveaux de traitement (types d'intervention), par compte. La clé est le nom d'un compte de
+  // comptes.json. Chaque niveau porte un code court — repris dans l'objet de l'invitation —, un
+  // libellé et la durée proposée par défaut, en minutes. Remplacez ces exemples par votre catalogue.
+  "Société Exemple": [
+    { "Code": "INT01", "Libelle": "Installation d'un poste de travail", "DureeMinutes": 60 },
+    { "Code": "INT02", "Libelle": "Remplacement d'un poste de travail", "DureeMinutes": 90 },
+    { "Code": "INT03", "Libelle": "Retrait d'un matériel", "DureeMinutes": 30 },
+    { "Code": "INT04", "Libelle": "Dépannage sur site", "DureeMinutes": 60 },
+    { "Code": "INT05", "Libelle": "Accompagnement d'un utilisateur", "DureeMinutes": 45 }
+  ],
+  "Entité Exemple": [
+    { "Code": "SRV01", "Libelle": "Installation d'un périphérique", "DureeMinutes": 30 },
+    { "Code": "SRV02", "Libelle": "Remplacement de matériel", "DureeMinutes": 60 },
+    { "Code": "SRV03", "Libelle": "Diagnostic sur site", "DureeMinutes": 60 }
+  ]
+}

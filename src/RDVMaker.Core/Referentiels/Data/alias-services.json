@@ -1,0 +1,7 @@
+[
+  // Les alias de service : le département tel que l'annuaire ServiceNow l'écrit sur la fiche de
+  // l'utilisateur, et le nom de service à saisir à sa place. La liste se complète depuis le
+  // formulaire (bouton « Alias… ») et vit ensuite dans alias-services.json, à côté des autres
+  // données de l'utilisateur.
+  { "Departement": "DIR EXEMPLE SERVICES GENERAUX", "Alias": "Services généraux" }
+]

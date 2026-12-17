@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <NeutralLanguage>fr-FR</NeutralLanguage>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Encodage des codes-barres : ZXing.Net (Apache 2.0), bibliotheque managee qui se publie dans le fichier unique. -->
+    <PackageReference Include="ZXing.Net" Version="0.16.11" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Les helpers internes (echappement ICS, nettoyage de separateurs) sont couverts par les tests. -->
+    <InternalsVisibleTo Include="RDVMaker.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Templates et catalogue : embarques (jamais Copy Always, incompatible mono-fichier).
+         LogicalName fige le nom de ressource, independamment des regles de nommage MSBuild. -->
+    <EmbeddedResource Include="Modeles\Templates\objet.txt" LogicalName="RDVMaker.Ressources.objet.txt" />
+    <EmbeddedResource Include="Modeles\Templates\corps.txt" LogicalName="RDVMaker.Ressources.corps.txt" />
+    <EmbeddedResource Include="Modeles\Templates\corps.html" LogicalName="RDVMaker.Ressources.corps.html" />
+    <EmbeddedResource Include="Modeles\Templates\fiche.html" LogicalName="RDVMaker.Ressources.fiche.html" />
+    <EmbeddedResource Include="Referentiels\Data\types-intervention.json" LogicalName="RDVMaker.Ressources.types-intervention.json" />
+    <EmbeddedResource Include="Referentiels\Data\comptes.json" LogicalName="RDVMaker.Ressources.comptes.json" />
+    <EmbeddedResource Include="Referentiels\Data\alias-services.json" LogicalName="RDVMaker.Ressources.alias-services.json" />
+    <EmbeddedResource Include="Import\Data\extraction-servicenow.json" LogicalName="RDVMaker.Ressources.extraction-servicenow.json" />
+  </ItemGroup>
+
+</Project>

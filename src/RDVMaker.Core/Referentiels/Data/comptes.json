@@ -1,0 +1,15 @@
+[
+  // Les comptes : une entité pour laquelle l'entreprise intervient (client, filiale, site d'une
+  // autre société...). Remplacez ces exemples par les vôtres.
+  //
+  //  - Nom                 le nom affiché dans le formulaire ; il sert de clé aux niveaux de traitement
+  //                        de types-intervention.json et à l'attribut « Compte » des instances de
+  //                        extraction-servicenow.json ;
+  //  - Couleur             la couleur de l'entité, au format #RRGGBB ;
+  //  - PrefixesTicket      les préfixes des numéros de ticket de ce compte (« INC », « EXINC »...) : un
+  //                        numéro qui commence par l'un d'eux sélectionne le compte tout seul. Vide, le
+  //                        compte ne se déduit jamais du ticket ;
+  //  - LibelleIdentifiant  comment le compte nomme le matricule d'un agent (« Matricule », « Login »...).
+  { "Nom": "Société Exemple", "Couleur": "#2563EB", "PrefixesTicket": [ "INC", "SCTASK", "RITM" ], "LibelleIdentifiant": "Matricule" },
+  { "Nom": "Entité Exemple", "Couleur": "#16A34A", "PrefixesTicket": [ "EXINC", "EXSCTASK", "EXRITM" ], "LibelleIdentifiant": "Identifiant" }
+]

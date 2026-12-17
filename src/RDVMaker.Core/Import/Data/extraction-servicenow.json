@@ -1,0 +1,179 @@
+{
+  // Les sélecteurs d'import ServiceNow, par instance. Ce fichier est un EXEMPLE : il décrit une
+  // instance fictive, « exemple.service-now.com ». Adaptez-le aux noms de champs de la vôtre.
+  //
+  // Une instance (« Hote ») porte un ou plusieurs modèles : un par type de fiche (incident, tâche de
+  // catalogue...). Un modèle est choisi quand le numéro lu dans son champ « Ticket » commence par
+  // l'un de ses « PrefixesTicket ».
+  //
+  // Chaque valeur est cherchée à trois niveaux, dans cet ordre, et le niveau qui a répondu est
+  // consigné dans le rapport d'import :
+  //   1. « Champs »      le nom technique du champ du formulaire (« incident.caller_id ») ; les
+  //                      identifiants des éléments de la page s'en déduisent ;
+  //   2. « Variables »   le libellé affiché d'une variable d'article de catalogue, qui n'a pas de
+  //                      nom technique lisible ;
+  //   3. « ReplisTexte » un libellé cherché dans le texte copié, puis un décalage de lignes. C'est un
+  //                      filet : il ne s'applique qu'aux cibles restées vides, et son usage signale
+  //                      qu'un sélecteur ne répond plus.
+  //
+  // Les cibles (« Cible ») sont celles de ChampsImport : Ticket, Uo (niveau de traitement),
+  // DateDebut, Site, Adresse, Utilisateur, Contact, Telephones, TelephonesUtilisateur, Courriel,
+  // Statut, Service, ServiceContact, InfoSupplementaire, DescriptionMission, MaterielARetirer,
+  // MaterielAInstaller, Technicien. Une cible qui commence par « _ » est une variable de travail :
+  // elle ne sert qu'aux recombinaisons de « Composition ».
+  //
+  // « Composition » recombine les valeurs relevées : PremierNonVide, Concatener, ExtraireMotif,
+  // RemplacerMotif, RetirerMotif, ViderSiCommencePar, ViderSiPlusLongQue, Prefixer, Valeur, SiEgal,
+  // Etiqueter, SiRenseigne, ViderSiRenseigne. Elle s'applique avant et après les replis.
+  //
+  // Le « Compte » d'une instance est celui de comptes.json : il est proposé dans le formulaire
+  // quand la fiche est importée de cette instance.
+  //
+  // Ce fichier se remplace par « <dossier de l'exe>\Referentiels\extraction-servicenow.json » : un
+  // sélecteur devenu faux se corrige sans recompiler ni rediffuser d'exécutable.
+  "Version": 1,
+
+  "Instances": [
+    {
+      "Hote": "exemple.service-now.com",
+      "Compte": "Société Exemple",
+
+      "Modeles": [
+        {
+          "Nom": "Incident",
+          "Libelle": "Incident",
+          "PrefixesTicket": [ "INC" ],
+
+          "Champs": [
+            { "Cible": "Ticket", "Champ": "incident.number" },
+            { "Cible": "Utilisateur", "Champ": "incident.caller_id" },
+            { "Cible": "Contact", "Champ": "incident.contact_person" },
+            { "Cible": "_telDemandeur", "Champ": "incident.u_phone_number" },
+            { "Cible": "Site", "Champ": "incident.location" },
+            { "Cible": "InfoSupplementaire", "Champ": "incident.short_description" },
+            { "Cible": "DescriptionMission", "Champ": "incident.description" },
+            { "Cible": "Technicien", "Champ": "incident.assigned_to" },
+            // Champ propre à l'instance (préfixe « u_ ») : la date du rendez-vous convenu.
+            { "Cible": "DateDebut", "Champ": "incident.u_appointment_date" },
+            // Fiche de l'utilisateur, ajoutée à la capture par le navigateur intégré.
+            { "Cible": "_departement", "Champ": "sys_user.department" },
+            { "Cible": "_courrielFiche", "Champ": "sys_user.email" }
+          ],
+
+          "Composition": [
+            { "Operation": "PremierNonVide", "Cible": "Service", "Sources": [ "_departement" ] },
+            { "Operation": "PremierNonVide", "Cible": "Courriel", "Sources": [ "_courrielFiche" ] },
+            { "Operation": "PremierNonVide", "Cible": "Telephones", "Sources": [ "_telDemandeur" ] },
+            // Le niveau de traitement est écrit en tête de la description courte : « INT02 - Remplacement... ».
+            {
+              "Operation": "ExtraireMotif",
+              "Cible": "Uo",
+              "Sources": [ "InfoSupplementaire" ],
+              "Arguments": [ "^([A-Z]{2,6}[0-9]{2})\\b" ]
+            },
+            // L'étiquette du matériel à reprendre, écrite dans la description : « Étiquette du matériel : MAT123456 ».
+            {
+              "Operation": "ExtraireMotif",
+              "Cible": "MaterielARetirer",
+              "Sources": [ "DescriptionMission" ],
+              "Arguments": [ "[EÉé]tiquette du mat[ée]riel[ \\t]*:[ \\t]*([A-Za-z0-9]+)" ]
+            }
+          ],
+
+          "ReplisTexte": [
+            { "Cible": "Ticket", "Libelle": "Numéro", "Decalage": 1 },
+            { "Cible": "Utilisateur", "Libelle": "Appelant", "Decalage": 1 },
+            { "Cible": "Site", "Libelle": "Lieu", "Decalage": 1 },
+            { "Cible": "InfoSupplementaire", "Libelle": "Description courte", "Decalage": 1 },
+            { "Cible": "Technicien", "Libelle": "Affecté à", "Decalage": 1 }
+          ]
+        },
+
+        {
+          "Nom": "TacheCatalogue",
+          "Libelle": "Tâche de catalogue",
+          "PrefixesTicket": [ "SCTASK" ],
+
+          "Champs": [
+            { "Cible": "Ticket", "Champ": "sc_task.number" },
+            { "Cible": "Utilisateur", "Champ": "sc_task.request_item.request.requested_for" },
+            { "Cible": "InfoSupplementaire", "Champ": "sc_task.short_description" },
+            { "Cible": "DescriptionMission", "Champ": "sc_task.description" },
+            { "Cible": "Technicien", "Champ": "sc_task.assigned_to" },
+            // Deux champs de niveau de traitement, jamais renseignés tous les deux : la composition
+            // retient celui qui l'est, après avoir écarté les valeurs qui ne sont pas des niveaux.
+            {
+              "Cible": "_uoNiveau",
+              "Champ": "sc_task.u_process_level",
+              "PostTraitements": [
+                { "Operation": "ViderSiCommencePar", "Arguments": [ "Aucun", "Non applicable" ] }
+              ]
+            },
+            { "Cible": "_uoUnite", "Champ": "sc_task.u_using_unit" }
+          ],
+
+          // Variables de l'article de catalogue, reconnues à leur libellé affiché. La comparaison
+          // ignore la casse et les accents.
+          "Variables": [
+            { "Cible": "DateDebut", "Libelle": "Date du rendez-vous" },
+            { "Cible": "Courriel", "Libelle": "Courriel" },
+            { "Cible": "Contact", "Libelle": "Personne à contacter" },
+            { "Cible": "TelephonesUtilisateur", "Libelle": "Téléphone" },
+            { "Cible": "Service", "Libelle": "Service" },
+            { "Cible": "Statut", "Libelle": "Statut" },
+            { "Cible": "_siteLieu", "Libelle": "Site" },
+            { "Cible": "_siteEmplacement", "Libelle": "Emplacement" },
+            { "Cible": "MaterielARetirer", "Libelle": "Étiquette du matériel à reprendre" },
+            { "Cible": "MaterielAInstaller", "Libelle": "Étiquette du matériel à installer" }
+          ],
+
+          "Composition": [
+            // Le premier libellé de site renseigné l'emporte.
+            { "Operation": "PremierNonVide", "Cible": "Site", "Sources": [ "_siteLieu", "_siteEmplacement" ] },
+            { "Operation": "PremierNonVide", "Cible": "Uo", "Sources": [ "_uoNiveau", "_uoUnite" ] }
+          ],
+
+          "ReplisTexte": [
+            { "Cible": "Ticket", "Libelle": "Numéro", "Decalage": 1 },
+            { "Cible": "InfoSupplementaire", "Libelle": "Description courte", "Decalage": 1 },
+            { "Cible": "Technicien", "Libelle": "Affecté à", "Decalage": 1 }
+          ]
+        }
+      ]
+    },
+
+    {
+      // Une seconde instance, dont les champs ne portent pas les mêmes noms : c'est la raison d'être de
+      // l'indexation par instance. « ModelesDe » permet à une instance de reprendre les modèles d'une
+      // autre quand elle n'en déclare aucun.
+      "Hote": "entite.exemple.service-now.com",
+      "Compte": "Entité Exemple",
+
+      "Modeles": [
+        {
+          "Nom": "Incident",
+          "Libelle": "Incident (entité)",
+          "PrefixesTicket": [ "EXINC" ],
+
+          "Champs": [
+            { "Cible": "Ticket", "Champ": "incident.number" },
+            { "Cible": "Utilisateur", "Champ": "incident.u_beneficiary" },
+            { "Cible": "Contact", "Champ": "incident.caller_id" },
+            { "Cible": "Site", "Champ": "incident.u_site" },
+            { "Cible": "InfoSupplementaire", "Champ": "incident.short_description" },
+            { "Cible": "DescriptionMission", "Champ": "incident.description" },
+            { "Cible": "Technicien", "Champ": "incident.assigned_to" },
+            { "Cible": "DateDebut", "Champ": "incident.u_planned_date" },
+            { "Cible": "Uo", "Champ": "incident.u_service_level" }
+          ],
+
+          "ReplisTexte": [
+            { "Cible": "Ticket", "Libelle": "Numéro", "Decalage": 1 },
+            { "Cible": "Utilisateur", "Libelle": "Bénéficiaire", "Decalage": 1 },
+            { "Cible": "Site", "Libelle": "Site", "Decalage": 1 }
+          ]
+        }
+      ]
+    }
+  ]
+}
